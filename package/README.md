@@ -72,3 +72,8 @@ Options → Mods or disable the old add-on manually. Only Airwave is needed.
 The same course and scenery, with shared mesh corners, more local snow
 triangle ordering, and one rider snapshot per frame for the HUD and stage.
 No reduced-detail mode, shorter draw distance or lower-resolution textures.
+
+## Airwave 1.2.0 — First public release
+
+Adds the 48 kHz stereo theme and a separate music toggle. The map includes
+the stage effects from the older airwave-lights package; you only need Airwave.

@@ -44,7 +44,7 @@ DEVICES = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"l
 # code and Flash menus, which the mod browser shows under "Needs").
 TABLES = {"resource", "add", "override", "patch", "scripts", "files", "shaders", "actionscript", "dependencies",
           "permissions", "settings"}
-RESOURCE_KEYS = {"name", "version", "title", "authors", "description", "api", "type", "priority"}
+RESOURCE_KEYS = {"name", "version", "title", "authors", "description", "api", "type", "priority", "replaces"}
 TYPES = {"mod", "map", "gamemode", "script", "library"}
 SCRIPT_KEYS = {"client", "server", "shared"}
 FILE_KEYS = {"include", "lazy", "server_only"}
@@ -238,6 +238,19 @@ def check_manifest(r: Report, files: list[str]) -> dict | None:
     title = res.get("title", "")
     if not isinstance(title, str) or "\n" in title or len(title.encode()) > 256 or HOSTILE.search(title):
         r.error("`title` must be one line of at most 256 bytes", MANIFEST, line_of(text, "title"))
+    # Project Avalanche 0.4.4: package succession (ssx-content/manifest.rs).
+    replaced = res.get("replaces", [])
+    if not isinstance(replaced, list) or len(replaced) > 8:
+        r.error("`replaces` must be a list of at most 8 packages", MANIFEST, line_of(text, "replaces"))
+    else:
+        seen = set()
+        for old in replaced:
+            if not isinstance(old, str) or not NAME.fullmatch(old) or old in ("ssx", "ava", name):
+                r.error("`replaces` must name other, non-reserved packages", MANIFEST, line_of(text, "replaces"))
+            elif old in seen:
+                r.error(f"`replaces` names {old} twice", MANIFEST, line_of(text, "replaces"))
+            else:
+                seen.add(old)
     authors = res.get("authors", [])
     if not isinstance(authors, list) or len(authors) > 1024 or any(
             not isinstance(a, str) or not a or "\n" in a or len(a.encode()) > 256 for a in authors):
