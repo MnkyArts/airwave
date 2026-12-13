@@ -1,0 +1,12 @@
+shape = "ring"
+size = 16.4
+color = "#FFB52CCF"
+glow = 0.75
+facing = "world"
+draw_distance = 215
+hit = "ring"
+sound = "ssx:sound/tuna/hudsfx_tuna/geotag_collected"
+
+[animation]
+pulse = 0.031
+pulse_period = 1.65

@@ -1,0 +1,9 @@
+type = "song"
+file = "music/theme.ogg"
+Title = "Dial Fever"
+Artist = "MnkyArts"
+
+# Script playback uses the MusicMenu catalog. Keep this track out of
+# random draws on unrelated drops and out of the front-end playlist.
+drops = []
+menu = false

@@ -1,0 +1,8 @@
+[map]
+title = "Airwave"
+scene = "maps/airwave.glb"
+modes = ["race", "trick", "freeride"]
+intro = "spawn"
+lighting = "ssx:lighting/dusk_purple_lighting"
+postfx = "ssx:postfx/dusk_purple_postfx"
+music_draw = "TrickIt"

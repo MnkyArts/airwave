@@ -1,0 +1,11 @@
+shape = "beam"
+size = 0.94
+color = "#54FFD0D8"
+glow = 1.05
+facing = "world"
+draw_distance = 144
+hit = "none"
+
+[animation]
+pulse = 0.045
+pulse_period = 2.4

@@ -1,21 +1,45 @@
-# Airwave
+# Airwave • 98.6 FM
 
-Say here what your mod does, in a few sentences, for players. This file is your mod's page on
-[projavalanche.com/mods](https://projavalanche.com/mods/): a page with about 100 words or a gallery picture also
-appears in search engines.
+[<img src="media/icon.png" width="320" alt="Airwave 98.6 FM">](media/icon.png)
 
-Right now it holds the template's example: Elise's first board painted with neon green stripes.
+**Project Avalanche v0.4.4 · Race, Trick & Freeride · 6.04 km · 3,811 m vertical · 10 starts**
+
+[Download Airwave 1.2.0](https://github.com/MnkyArts/airwave/releases/download/v1.2.0/airwave-1.2.0.zip) · [Route guide](media/guide.png) · [Report an issue](https://github.com/MnkyArts/airwave/issues)
+
+A pirate radio crew has taken over the mountain. Drop under the transmitter at dusk, take the express rail through Needle Woods and aim for the rooftop line above High Street. The finish is a giant sound system in front of a packed grandstand.
 
 ## Install
 
-1. Download `airwave-<version>.zip` from the [latest release](https://github.com/MnkyArts/airwave/releases/latest).
-2. In the Project Avalanche launcher, open **CONTENT**, then **Mods**, and choose **Install .zip…**.
-3. Start the game. The mod is switched on and loads at the start.
+1. Download **[airwave-1.2.0.zip](https://github.com/MnkyArts/airwave/releases/download/v1.2.0/airwave-1.2.0.zip)**. Leave it zipped.
+2. Open **Content → Mods → Install .zip…** in Project Avalanche and enable Airwave.
+3. Enable client scripts and allow **View** for the full show. Choose **Maps → Airwave → Race, Trick or Freeride**.
 
-## What it changes
+The map, music, lights, smoke, moving gondolas and Gold Record challenge come in one ZIP. If you have Airwave: After Dark, accept its replacement or disable it. View effects mark rides as modded and some servers restrict them.
 
-- Replaces the texture of Elise's first board.
+## Soundtrack
 
-## Licence
+**Dial Fever** by **MnkyArts** opens your first Airwave ride each game session. When the song ends, the regular Trick It soundtrack takes over, including in Freeride. No loop, no menu music and no changes to other drops.
 
-MIT, see [LICENSE](LICENSE). Questions and bugs: [open an issue](https://github.com/MnkyArts/airwave/issues).
+The track is bundled as 48 kHz stereo Ogg Vorbis. To skip it without losing the stage effects, turn off **Play Dial Fever on the first ride each session** under **Options → Mods → Airwave**.
+
+## Pick a line
+
+Pink double arrows mark the 27 takeoffs. Red pipes are grindable. Mint beacons mark alternate routes, not mandatory gates.
+
+| District | Try this |
+| --- | --- |
+| North Bowl | Carve up one wall to set up a jump off the other. |
+| Needle Woods | Take the straight rail through the trees on the right, or follow the sweeping left turn. |
+| High Fidelity | Enter the high deck from the left bank before it pulls away. Miss it? The valley stays open underneath. |
+| High Street | Climb onto the roofs on the right or carry speed past the shopfronts. |
+| Sound Check | Pick a side ramp and line up the big centre launch. The finish counts in the air. |
+
+[![Airwave downhill route guide](media/guide.png)](media/guide.png)
+
+## Collect all five records
+
+Pass through all five numbered gold rings in one downhill run. The game saves your best count per profile. Rewinding through the same ring won't earn a second credit. The hunt is optional and doesn't change the race timer or trick score.
+
+The radio callouts and record counter have their own switches in **Options → Mods → Airwave**. The course and timing still work without client scripts.
+
+[Player notes](package/README.md) · [More maps by MnkyArts](https://github.com/MnkyArts?tab=repositories&q=topic%3Aproject-avalanche-mod)

@@ -1,20 +1,9 @@
-# The listing on projavalanche.com/mods: what the browser shows that the package cannot say.
-# Title, authors, type, version and what the mod contains come from package/resource.toml.
-# Rules: https://projavalanche.com/mods/publish/
-
 format = 1
-summary = "Say in one line what your mod does. Elise's board in neon stripes is the template's example."
-categories = ["cosmetic"]
+summary = "Ride a pirate radio festival at dusk. Grind 21 rails, cross the rooftops and collect five gold records in one run."
+categories = ["fun", "competitive", "soundtrack"]
 
 [gallery]
 icon = "media/icon.png"
-images = []
-# images = [
-#   { file = "media/mount-eddie.jpg", caption = "On Mount Eddie at dusk" },
-# ]
-
-[links]
-# issues = "https://github.com/you/your-mod/issues"   # default: this repository's issues
-# discord = "https://discord.gg/your-invite"
-# donate = "https://ko-fi.com/you"
-# wiki = "https://github.com/you/your-mod/wiki"
+images = [
+  { file = "media/guide.png", caption = "From the summit transmitter to Sound Check: Airwave route guide" },
+]

@@ -1,22 +1,31 @@
-# The package: what the game loads. Every key is explained on the wiki's Resource Packages page:
-# https://github.com/MnkyArts/ProjectAvalanche/wiki/Resource-Packages
-#
-# `name` is your mod's address and never changes after the first release. The Set up workflow fills in `name`,
-# `title` and `authors` from your repository when you create it from the template.
-#
-# You do not need to change `version` by hand: the Release workflow raises it and writes it here for every release
-# (MODDING.md). If you set a higher version yourself, the next release uses yours.
-
 [resource]
 name = "airwave"
-version = "0.1.0"
+version = "1.2.0"
 title = "Airwave"
 authors = ["MnkyArts"]
-description = "An example to replace: Elise's first board in neon green stripes."
-api = 1
-type = "mod"
-priority = 0
+description = "Catch the pirate broadcast from the summit to the sound system. Two levels of snow, five gold records and one finish."
+api = 2
+type = "map"
+replaces = ["airwave-lights"]
 
-# The example: Elise's first board painted with neon stripes. Replace it with your own files.
-[override]
-"ssx:texture/character/textures/elise_board_00_diffuse" = "textures/neon_board.png"
+[add]
+"map/airwave" = "map.toml"
+"music/theme" = "music.toml"
+"marker/record" = "markers/record.toml"
+"marker/pilot" = "markers/pilot.toml"
+
+[scripts]
+client = ["client/stage.luau", "client/opener.luau"]
+
+[permissions]
+view = true
+
+[settings]
+play_opener = true
+record_hunt = true
+radio = true
+
+[settings.ui]
+play_opener = { kind = "toggle", label = "Play Dial Fever on the first ride each session" }
+record_hunt = { kind = "toggle", label = "Show the Gold Record challenge" }
+radio = { kind = "toggle", label = "Show FM district and combo callouts" }
