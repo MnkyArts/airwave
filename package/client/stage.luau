@@ -89,7 +89,7 @@ local function updateRadio(i, r)
     end
     if not running or i.clock < clock then begin() end
     clock = i.clock
-    if not r or game.getState().state ~= "ride" then return end
+    if not r then return end
     local nextSector = sectors[sector+1]
     if nextSector and r.position.z >= nextSector[1] then
         sector += 1
@@ -273,12 +273,13 @@ local function retire(j)
     jets[j] = nil
 end
 
-local function particles(z)
+local function particles(z,refresh)
     local left, right = first, last
     while left <= #spots and spots[left][3]-z <= -45 do left += 1 end
     while left > 1 and spots[left-1][3]-z > -45 do left -= 1 end
     while right < #spots and spots[right+1][3]-z < 190 do right += 1 end
     while right > 0 and spots[right][3]-z >= 190 do right -= 1 end
+    if left == first and right == last and not refresh then return end
     for j=first,math.min(last,left-1) do retire(j) end
     for j=math.max(first,right+1),last do retire(j) end
     first, last = left, right
@@ -290,12 +291,35 @@ local function particles(z)
     end
 end
 
--- Both systems consume a single frame snapshot. The radio also works
--- when the server does not allow view effects.
+-- State transitions arrive as events. Avoid building a game.getState()
+-- table on every frame, especially when there is no HUD to draw.
+local inRide = nil
+local lastSample, sampled, nextSample, nextRefresh = nil, nil, 0, 0
+addEventHandler("onClientStateChange",root,function(state)
+    inRide = state == "ride"
+    lastSample, sampled, nextSample, nextRefresh = nil, nil, 0, 0
+end)
+
+-- Poll the rider at 20 Hz on open stretches. Within 12 m of a transition
+-- we return to per-frame samples. Markers use engine events, never this
+-- clock. The overlay still animates at the full display frame rate.
+local function nearCue(z)
+    local district = sectors[sector+1]
+    if district and z >= district[1]-12 then return true end
+    if current > 1 and z <= cues[current][1]+12 then return true end
+    if current < #cues and z >= cues[current+1][1]-12 then return true end
+    -- Activation at station - 190; retirement at station + 45.
+    return (last < #spots and z >= spots[last+1][3]-202)
+        or (last > 0 and z <= spots[last][3]-178)
+        or (first <= #spots and z >= spots[first][3]+33)
+        or (first > 1 and z <= spots[first-1][3]+57)
+end
+
 addEventHandler("onClientRender",root,function()
     local i = getInstance()
     if not i or i.drop ~= "ssx:drop/airwave" or i.state == "results" then
         running = false
+        lastSample, sampled = nil, nil
         if current > 0 then
             removeAll(lamps)
             removeAll(jets)
@@ -305,15 +329,29 @@ addEventHandler("onClientRender",root,function()
         end
         return
     end
-    local rider = getLocalRider()
-    local s = rider and getRiderState(rider)
-    updateRadio(i,s)
-    if not s or not place or not place.light or not place.effect then return end
-    local z = s.position.z
-    shuttle(z,i.clock)
+    if inRide == nil then inRide = game.getState().state == "ride" end
+    local now = i.clock
+    local reset = not lastSample or now < lastSample
+    local read = reset or not sampled or now >= nextSample
+    if read then
+        local rider = getLocalRider()
+        sampled = rider and getRiderState(rider)
+        lastSample = now
+        nextSample = now+50
+    end
+    updateRadio(i,inRide and sampled)
+    if not sampled or not place or not place.light or not place.effect then return end
+    local z = sampled.position.z
+    shuttle(z,now)
+    if not read then return end
+    -- Placed handles belong to the level. Refresh stale handles immediately
+    -- on a reset, and occasionally in steady state instead of every frame.
+    local refresh = reset or now >= nextRefresh
+    if refresh then nextRefresh = now+500 end
     local n = math.max(1,current)
     while n > 1 and z <= cues[n][1] do n -= 1 end
     while n < #cues and z > cues[n+1][1] do n += 1 end
-    if current ~= n or (lamps[1] and lamps[1]:state() == "removed") then shift(n) end
-    particles(z)
+    if current ~= n or (refresh and lamps[1] and lamps[1]:state() == "removed") then shift(n) end
+    particles(z,refresh)
+    if nearCue(z) then nextSample = now end
 end)

@@ -77,3 +77,24 @@ No reduced-detail mode, shorter draw distance or lower-resolution textures.
 
 Adds the 48 kHz stereo theme and a separate music toggle. The map includes
 the stage effects from the older airwave-lights package; you only need Airwave.
+
+## Airwave 1.2.1 — Scenery and terrain optimization
+
+Nearby scenery now shares more material batches, and the distant slopes
+use a lighter snow mesh. All trees, crowds and course features remain.
+The radio and stage scripts do less work between cues.
+
+## Airwave 1.3.0 — Distance models
+
+The festival has three levels of detail. Up close, the full scenery from
+1.2.1 is still there. At a distance the game draws lighter railings, cabling,
+speaker cones and illuminated panels. The crowd, snow, landings, rails and
+collision do not switch with the camera. All required assets are in this ZIP.
+
+## Performance edition
+
+Off-course forests are drawn in batches. This is an alternative build of Airwave, not a second map. Install instead of the standard edition.
+
+## 1.3.2 · Performance edition
+
+Static collision is grouped by area. Install instead of the previous version, not alongside it. Match versions for multiplayer.

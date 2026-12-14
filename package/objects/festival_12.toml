@@ -1,0 +1,3 @@
+model = "airwave:model/festival_12"
+lod_thresholds = [0.8797613, 0.5831949, 0.0]
+collision = "none"

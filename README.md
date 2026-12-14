@@ -4,13 +4,19 @@
 
 **Project Avalanche v0.4.4 · Race, Trick & Freeride · 6.04 km · 3,811 m vertical · 10 starts**
 
-[Download Airwave 1.2.0](https://github.com/MnkyArts/airwave/releases/download/v1.2.0/airwave-1.2.0.zip) · [Route guide](media/guide.png) · [Report an issue](https://github.com/MnkyArts/airwave/issues)
+[Download Airwave 1.3.2](https://github.com/MnkyArts/airwave/releases/download/v1.3.2/airwave-1.3.2.zip) · [Route guide](media/guide.png) · [Report an issue](https://github.com/MnkyArts/airwave/issues)
 
 A pirate radio crew has taken over the mountain. Drop under the transmitter at dusk, take the express rail through Needle Woods and aim for the rooftop line above High Street. The finish is a giant sound system in front of a packed grandstand.
 
+## Performance update · 1.3.2
+
+Needle Woods now draws 1,149 distant trees in 38 groups. The festival buildings switch between three levels of detail, and the lighting and particle scripts do less work between cues. Scenery collision is grouped by area. The rails, Gold Records and soundtrack are unchanged.
+
+Replace your previous copy rather than installing both. For multiplayer, use the same map version as the server.
+
 ## Install
 
-1. Download **[airwave-1.2.0.zip](https://github.com/MnkyArts/airwave/releases/download/v1.2.0/airwave-1.2.0.zip)**. Leave it zipped.
+1. Download **[airwave-1.3.2.zip](https://github.com/MnkyArts/airwave/releases/download/v1.3.2/airwave-1.3.2.zip)**. Leave it zipped.
 2. Open **Content → Mods → Install .zip…** in Project Avalanche and enable Airwave.
 3. Enable client scripts and allow **View** for the full show. Choose **Maps → Airwave → Race, Trick or Freeride**.
 

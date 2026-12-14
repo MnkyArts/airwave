@@ -1,6 +1,6 @@
 [resource]
 name = "airwave"
-version = "1.2.0"
+version = "1.3.2"
 title = "Airwave"
 authors = ["MnkyArts"]
 description = "Catch the pirate broadcast from the summit to the sound system. Two levels of snow, five gold records and one finish."
@@ -13,6 +13,38 @@ replaces = ["airwave-lights"]
 "music/theme" = "music.toml"
 "marker/record" = "markers/record.toml"
 "marker/pilot" = "markers/pilot.toml"
+# BEGIN generated LOD assets
+"model/festival_00" = "models/festival_00.glb"
+"object/festival_00" = "objects/festival_00.toml"
+"model/festival_01" = "models/festival_01.glb"
+"object/festival_01" = "objects/festival_01.toml"
+"model/festival_02" = "models/festival_02.glb"
+"object/festival_02" = "objects/festival_02.toml"
+"model/festival_03" = "models/festival_03.glb"
+"object/festival_03" = "objects/festival_03.toml"
+"model/festival_04" = "models/festival_04.glb"
+"object/festival_04" = "objects/festival_04.toml"
+"model/festival_05" = "models/festival_05.glb"
+"object/festival_05" = "objects/festival_05.toml"
+"model/festival_06" = "models/festival_06.glb"
+"object/festival_06" = "objects/festival_06.toml"
+"model/festival_07" = "models/festival_07.glb"
+"object/festival_07" = "objects/festival_07.toml"
+"model/festival_08" = "models/festival_08.glb"
+"object/festival_08" = "objects/festival_08.toml"
+"model/festival_09" = "models/festival_09.glb"
+"object/festival_09" = "objects/festival_09.toml"
+"model/festival_10" = "models/festival_10.glb"
+"object/festival_10" = "objects/festival_10.toml"
+"model/festival_11" = "models/festival_11.glb"
+"object/festival_11" = "objects/festival_11.toml"
+"model/festival_12" = "models/festival_12.glb"
+"object/festival_12" = "objects/festival_12.toml"
+"model/festival_13" = "models/festival_13.glb"
+"object/festival_13" = "objects/festival_13.toml"
+"model/festival_14" = "models/festival_14.glb"
+"object/festival_14" = "objects/festival_14.toml"
+# END generated LOD assets
 
 [scripts]
 client = ["client/stage.luau", "client/opener.luau"]
